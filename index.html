@@ -1,0 +1,45 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>HausmeisterPro – Design-Entwürfe Hintergrund</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Figtree,system-ui,sans-serif;background:#1a1d24;color:#fff}
+header{padding:18px 28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid #2c313c}
+h1{font-size:18px;margin:0}header p{margin:2px 0 0;font-size:13px;color:#9aa3b2}
+.tog{display:flex;gap:8px;flex-wrap:wrap}
+.tog button{background:#262b36;color:#d6dbe5;border:1px solid #3a4150;border-radius:10px;padding:10px 16px;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.tog button.on{background:linear-gradient(135deg,#0b1f55,#1f389c);color:#fff;border-color:#4a63c9}
+.desc{padding:12px 28px;font-size:14px;color:#c4cbd8;min-height:46px}
+.stage{display:flex;gap:28px;padding:8px 28px 32px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8993a5;margin-bottom:8px}
+.dwrap{width:1000px;max-width:100%}
+.dfr{width:1440px;height:900px;border:0;border-radius:10px;background:#fff;transform-origin:0 0;display:block}
+.dbox{overflow:hidden;border-radius:10px;box-shadow:0 8px 30px #0008}
+.phone{border:10px solid #0d0f14;border-radius:38px;overflow:hidden;box-shadow:0 8px 30px #0008;background:#000}
+.afr{width:390px;height:780px;border:0;display:block;background:#fff}
+</style></head><body>
+<header><div><h1>HausmeisterPro – Hintergrund-Entwürfe</h1><p>Basis: aktuell deployter Stand (Staging, 30.11.2026). Dashboard und App immer gleichzeitig, Variante umschaltbar.</p></div>
+<div class="tog" id="tog">
+<button data-v="0" class="on">Ist-Stand</button>
+<button data-v="1">A · Dunklerer Weißton</button>
+<button data-v="2">B · Stärkerer Verlauf</button>
+<button data-v="3">C · Tiefblauer CI-Verlauf</button></div></header>
+<div class="desc" id="desc"></div>
+<div class="stage">
+<div class="dwrap"><div class="lab">Dashboard (Back Office)</div><div class="dbox" id="dbox"><iframe class="dfr" id="dfr" src="dashboard-frame.html?v=3"></iframe></div></div>
+<div><div class="lab">App (Mitarbeiter)</div><div class="phone"><iframe class="afr" id="afr" src="app-frame.html?v=3"></iframe></div></div>
+</div>
+<script>
+const D={0:"Ist-Stand: Hintergrund #F6F8FB, Verlauf in der App nur oben und kurz.",
+1:"A: Dunklerer Weißton (#E8ECF2 statt #F6F8FB) in Dashboard und App; Karten bleiben weiß, wodurch sie sich stärker abheben.",
+2:"B: Stärkerer Verlauf von Hellblau nach Weiß, bleibt lange im Hellblau und läuft erst im unteren Drittel in Weiß; identisch in App und Dashboard.",
+3:"C: Dashboard und App komplett im tiefblauen CI-Verlauf (wie obere Leiste und linke Navigation), Karten bleiben weiß."};
+const fs=['dfr','afr'].map(i=>document.getElementById(i));
+function fit(){const W=window.innerWidth,w=W>=1100?Math.min(1000,W-56-410-48):Math.min(1000,W-56),s=w/1440;const f=fs[0];f.style.transform='scale('+s+')';
+ document.getElementById('dbox').style.height=(900*s)+'px';document.getElementById('dbox').style.width=w+'px';document.querySelector('.dwrap').style.width=w+'px'}
+function setV(v){fs.forEach(f=>{try{f.contentDocument.documentElement.dataset.v=v}catch(e){}});
+ document.getElementById('desc').textContent=D[v];
+ document.querySelectorAll('#tog button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));history.replaceState(null,'','#'+v)}
+document.getElementById('tog').onclick=e=>{if(e.target.dataset.v!=null){cur=e.target.dataset.v;setV(cur)}};
+let cur=(location.hash||'#0').slice(1);
+fs.forEach(f=>f.addEventListener('load',()=>setV(cur)));
+addEventListener('resize',fit);fit();setV(cur);
+</script></body></html>
